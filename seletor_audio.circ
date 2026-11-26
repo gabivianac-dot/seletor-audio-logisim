@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="3.8.0" version="1.0">
+  This file is intended to be loaded by Logisim-evolution v3.8.0(https://github.com/logisim-evolution/).
+
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <a name="circuit" val="main"/>
+    <!-- Entradas: M = microfone, N = notebook, C = celular (1 = ligado) -->
+    <comp lib="0" loc="(100,60)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="label" val="M"/>
+    </comp>
+    <comp lib="0" loc="(200,60)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="label" val="N"/>
+    </comp>
+    <comp lib="0" loc="(300,60)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="label" val="C"/>
+    </comp>
+    <!-- Inversores: M' e N' -->
+    <comp lib="1" loc="(150,140)" name="NOT Gate">
+      <a name="facing" val="south"/>
+      <a name="size" val="30"/>
+    </comp>
+    <comp lib="1" loc="(250,140)" name="NOT Gate">
+      <a name="facing" val="south"/>
+      <a name="size" val="30"/>
+    </comp>
+    <!-- SN = M'.N -->
+    <comp lib="1" loc="(480,280)" name="AND Gate">
+      <a name="inputs" val="2"/>
+      <a name="size" val="50"/>
+    </comp>
+    <!-- SC = M'.N'.C -->
+    <comp lib="1" loc="(480,380)" name="AND Gate">
+      <a name="inputs" val="3"/>
+      <a name="size" val="50"/>
+    </comp>
+    <!-- Saidas: chaves de conexao das fontes -->
+    <comp lib="0" loc="(560,200)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="SM"/>
+    </comp>
+    <comp lib="0" loc="(560,280)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="SN"/>
+    </comp>
+    <comp lib="0" loc="(560,380)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="SC"/>
+    </comp>
+    <!-- Trilha M -->
+    <wire from="(100,60)" to="(100,90)"/>
+    <wire from="(100,90)" to="(100,200)"/>
+    <wire from="(100,90)" to="(150,90)"/>
+    <wire from="(150,90)" to="(150,110)"/>
+    <!-- Trilha M' -->
+    <wire from="(150,140)" to="(150,260)"/>
+    <wire from="(150,260)" to="(150,360)"/>
+    <!-- Trilha N -->
+    <wire from="(200,60)" to="(200,90)"/>
+    <wire from="(200,90)" to="(200,300)"/>
+    <wire from="(200,90)" to="(250,90)"/>
+    <wire from="(250,90)" to="(250,110)"/>
+    <!-- Trilha N' -->
+    <wire from="(250,140)" to="(250,380)"/>
+    <!-- Trilha C -->
+    <wire from="(300,60)" to="(300,400)"/>
+    <!-- SM = M -->
+    <wire from="(100,200)" to="(560,200)"/>
+    <!-- Entradas da AND de SN -->
+    <wire from="(150,260)" to="(430,260)"/>
+    <wire from="(200,300)" to="(430,300)"/>
+    <wire from="(480,280)" to="(560,280)"/>
+    <!-- Entradas da AND de SC -->
+    <wire from="(150,360)" to="(430,360)"/>
+    <wire from="(250,380)" to="(430,380)"/>
+    <wire from="(300,400)" to="(430,400)"/>
+    <wire from="(480,380)" to="(560,380)"/>
+  </circuit>
+</project>
