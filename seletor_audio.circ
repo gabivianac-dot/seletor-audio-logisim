@@ -5,6 +5,7 @@
   <lib desc="#Wiring" name="0"/>
   <lib desc="#Gates" name="1"/>
   <lib desc="#Base" name="2"/>
+  <lib desc="#I/O" name="3"/>
   <main name="main"/>
   <mappings>
     <tool lib="2" map="Button2" name="Poke Tool"/>
@@ -29,81 +30,299 @@
   </toolbar>
   <circuit name="main">
     <a name="circuit" val="main"/>
-    <!-- Entradas: M = microfone, N = notebook, C = celular (1 = ligado) -->
-    <comp lib="0" loc="(100,60)" name="Pin">
+    <comp lib="2" loc="(520,50)" name="Text">
+      <a name="text" val="SELETOR DE FONTE DE ÁUDIO"/>
+      <a name="font" val="SansSerif bold 30"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#1a3c8c"/>
+    </comp>
+    <comp lib="2" loc="(520,82)" name="Text">
+      <a name="text" val="Prioridade: Microfone &gt; Notebook &gt; Celular. Só uma fonte toca por vez."/>
+      <a name="font" val="SansSerif plain 16"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#000000"/>
+    </comp>
+    <comp lib="2" loc="(520,106)" name="Text">
+      <a name="text" val="Clique em M, N e C com a mãozinha para ligar (1) ou desligar (0) cada fonte."/>
+      <a name="font" val="SansSerif italic 14"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#555555"/>
+    </comp>
+    <comp lib="0" loc="(100,80)" name="Pin">
       <a name="facing" val="south"/>
       <a name="label" val="M"/>
+      <a name="labelfont" val="SansSerif bold 24"/>
     </comp>
-    <comp lib="0" loc="(200,60)" name="Pin">
+    <comp lib="0" loc="(250,80)" name="Pin">
       <a name="facing" val="south"/>
       <a name="label" val="N"/>
+      <a name="labelfont" val="SansSerif bold 24"/>
     </comp>
-    <comp lib="0" loc="(300,60)" name="Pin">
+    <comp lib="0" loc="(400,80)" name="Pin">
       <a name="facing" val="south"/>
       <a name="label" val="C"/>
+      <a name="labelfont" val="SansSerif bold 24"/>
     </comp>
-    <!-- Inversores: M' e N' -->
-    <comp lib="1" loc="(150,140)" name="NOT Gate">
+    <comp lib="1" loc="(170,180)" name="NOT Gate">
       <a name="facing" val="south"/>
       <a name="size" val="30"/>
     </comp>
-    <comp lib="1" loc="(250,140)" name="NOT Gate">
+    <comp lib="1" loc="(320,180)" name="NOT Gate">
       <a name="facing" val="south"/>
       <a name="size" val="30"/>
     </comp>
-    <!-- SN = M'.N -->
-    <comp lib="1" loc="(480,280)" name="AND Gate">
+    <comp lib="0" loc="(70,120)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="M"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <comp lib="0" loc="(220,120)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="N"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <comp lib="0" loc="(370,120)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="C"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(100,80)" to="(100,120)"/>
+    <wire from="(100,120)" to="(170,120)"/>
+    <wire from="(170,120)" to="(170,150)"/>
+    <wire from="(70,120)" to="(100,120)"/>
+    <wire from="(100,120)" to="(100,260)"/>
+    <wire from="(250,80)" to="(250,120)"/>
+    <wire from="(250,120)" to="(320,120)"/>
+    <wire from="(320,120)" to="(320,150)"/>
+    <wire from="(220,120)" to="(250,120)"/>
+    <wire from="(250,120)" to="(250,420)"/>
+    <wire from="(400,80)" to="(400,120)"/>
+    <wire from="(370,120)" to="(400,120)"/>
+    <wire from="(400,120)" to="(400,570)"/>
+    <wire from="(170,180)" to="(170,380)"/>
+    <wire from="(170,380)" to="(170,510)"/>
+    <wire from="(320,180)" to="(320,540)"/>
+    <comp lib="1" loc="(640,400)" name="AND Gate">
       <a name="inputs" val="2"/>
-      <a name="size" val="50"/>
+      <a name="size" val="70"/>
     </comp>
-    <!-- SC = M'.N'.C -->
-    <comp lib="1" loc="(480,380)" name="AND Gate">
+    <comp lib="1" loc="(640,540)" name="AND Gate">
       <a name="inputs" val="3"/>
-      <a name="size" val="50"/>
+      <a name="size" val="70"/>
     </comp>
-    <!-- Saidas: chaves de conexao das fontes -->
-    <comp lib="0" loc="(560,200)" name="Pin">
+    <wire from="(170,380)" to="(570,380)"/>
+    <wire from="(250,420)" to="(570,420)"/>
+    <wire from="(170,510)" to="(570,510)"/>
+    <wire from="(320,540)" to="(570,540)"/>
+    <wire from="(400,570)" to="(570,570)"/>
+    <wire from="(100,260)" to="(700,260)"/>
+    <wire from="(700,260)" to="(760,260)"/>
+    <wire from="(700,260)" to="(700,290)"/>
+    <wire from="(700,290)" to="(800,290)"/>
+    <comp lib="0" loc="(760,260)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="SM"/>
+      <a name="labelfont" val="SansSerif bold 16"/>
     </comp>
-    <comp lib="0" loc="(560,280)" name="Pin">
+    <comp lib="3" loc="(800,290)" name="LED">
+      <a name="color" val="#e00000"/>
+    </comp>
+    <comp lib="0" loc="(700,290)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="SM"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <comp lib="2" loc="(835,297)" name="Text">
+      <a name="text" val="Microfone"/>
+      <a name="font" val="SansSerif bold 22"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#e00000"/>
+    </comp>
+    <comp lib="2" loc="(835,320)" name="Text">
+      <a name="text" val="SM = M"/>
+      <a name="font" val="SansSerif plain 16"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#000000"/>
+    </comp>
+    <wire from="(640,400)" to="(700,400)"/>
+    <wire from="(700,400)" to="(760,400)"/>
+    <wire from="(700,400)" to="(700,430)"/>
+    <wire from="(700,430)" to="(800,430)"/>
+    <comp lib="0" loc="(760,400)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="SN"/>
+      <a name="labelfont" val="SansSerif bold 16"/>
     </comp>
-    <comp lib="0" loc="(560,380)" name="Pin">
+    <comp lib="3" loc="(800,430)" name="LED">
+      <a name="color" val="#0050ff"/>
+    </comp>
+    <comp lib="0" loc="(700,430)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="SN"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <comp lib="2" loc="(835,437)" name="Text">
+      <a name="text" val="Notebook"/>
+      <a name="font" val="SansSerif bold 22"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#0050ff"/>
+    </comp>
+    <comp lib="2" loc="(835,460)" name="Text">
+      <a name="text" val="SN = M' . N"/>
+      <a name="font" val="SansSerif plain 16"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#000000"/>
+    </comp>
+    <wire from="(640,540)" to="(700,540)"/>
+    <wire from="(700,540)" to="(760,540)"/>
+    <wire from="(700,540)" to="(700,570)"/>
+    <wire from="(700,570)" to="(800,570)"/>
+    <comp lib="0" loc="(760,540)" name="Pin">
       <a name="facing" val="west"/>
       <a name="output" val="true"/>
       <a name="label" val="SC"/>
+      <a name="labelfont" val="SansSerif bold 16"/>
     </comp>
-    <!-- Trilha M -->
-    <wire from="(100,60)" to="(100,90)"/>
-    <wire from="(100,90)" to="(100,200)"/>
-    <wire from="(100,90)" to="(150,90)"/>
-    <wire from="(150,90)" to="(150,110)"/>
-    <!-- Trilha M' -->
-    <wire from="(150,140)" to="(150,260)"/>
-    <wire from="(150,260)" to="(150,360)"/>
-    <!-- Trilha N -->
-    <wire from="(200,60)" to="(200,90)"/>
-    <wire from="(200,90)" to="(200,300)"/>
-    <wire from="(200,90)" to="(250,90)"/>
-    <wire from="(250,90)" to="(250,110)"/>
-    <!-- Trilha N' -->
-    <wire from="(250,140)" to="(250,380)"/>
-    <!-- Trilha C -->
-    <wire from="(300,60)" to="(300,400)"/>
-    <!-- SM = M -->
-    <wire from="(100,200)" to="(560,200)"/>
-    <!-- Entradas da AND de SN -->
-    <wire from="(150,260)" to="(430,260)"/>
-    <wire from="(200,300)" to="(430,300)"/>
-    <wire from="(480,280)" to="(560,280)"/>
-    <!-- Entradas da AND de SC -->
-    <wire from="(150,360)" to="(430,360)"/>
-    <wire from="(250,380)" to="(430,380)"/>
-    <wire from="(300,400)" to="(430,400)"/>
-    <wire from="(480,380)" to="(560,380)"/>
+    <comp lib="3" loc="(800,570)" name="LED">
+      <a name="color" val="#ff8800"/>
+    </comp>
+    <comp lib="0" loc="(700,570)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="SC"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <comp lib="2" loc="(835,577)" name="Text">
+      <a name="text" val="Celular"/>
+      <a name="font" val="SansSerif bold 22"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#ff8800"/>
+    </comp>
+    <comp lib="2" loc="(835,600)" name="Text">
+      <a name="text" val="SC = M' . N' . C"/>
+      <a name="font" val="SansSerif plain 16"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#000000"/>
+    </comp>
+    <comp lib="2" loc="(100,670)" name="Text">
+      <a name="text" val="PAINEL DE FUNCIONAMENTO"/>
+      <a name="font" val="SansSerif bold 22"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#1a3c8c"/>
+    </comp>
+    <comp lib="0" loc="(150,710)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="SM"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,710)" to="(190,710)"/>
+    <comp lib="0" loc="(150,740)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="SN"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,740)" to="(190,740)"/>
+    <comp lib="0" loc="(150,770)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="SC"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,770)" to="(190,770)"/>
+    <comp lib="1" loc="(260,740)" name="NOR Gate">
+      <a name="inputs" val="3"/>
+      <a name="size" val="70"/>
+    </comp>
+    <wire from="(260,740)" to="(300,740)"/>
+    <comp lib="3" loc="(300,740)" name="LED">
+      <a name="color" val="#a000ff"/>
+    </comp>
+    <comp lib="2" loc="(330,747)" name="Text">
+      <a name="text" val="Sem som"/>
+      <a name="font" val="SansSerif bold 20"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#a000ff"/>
+    </comp>
+    <comp lib="2" loc="(330,768)" name="Text">
+      <a name="text" val="nenhuma fonte ligada"/>
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#000000"/>
+    </comp>
+    <comp lib="0" loc="(150,830)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="M"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,830)" to="(190,830)"/>
+    <comp lib="0" loc="(150,870)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="N"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,870)" to="(190,870)"/>
+    <comp lib="1" loc="(260,850)" name="AND Gate">
+      <a name="inputs" val="2"/>
+      <a name="size" val="70"/>
+    </comp>
+    <comp lib="0" loc="(150,920)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="M"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,920)" to="(190,920)"/>
+    <comp lib="0" loc="(150,960)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="C"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,960)" to="(190,960)"/>
+    <comp lib="1" loc="(260,940)" name="AND Gate">
+      <a name="inputs" val="2"/>
+      <a name="size" val="70"/>
+    </comp>
+    <comp lib="0" loc="(150,1010)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="N"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,1010)" to="(190,1010)"/>
+    <comp lib="0" loc="(150,1050)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="C"/>
+      <a name="labelfont" val="SansSerif bold 14"/>
+    </comp>
+    <wire from="(150,1050)" to="(190,1050)"/>
+    <comp lib="1" loc="(260,1030)" name="AND Gate">
+      <a name="inputs" val="2"/>
+      <a name="size" val="70"/>
+    </comp>
+    <comp lib="1" loc="(400,940)" name="OR Gate">
+      <a name="inputs" val="3"/>
+      <a name="size" val="70"/>
+    </comp>
+    <wire from="(260,850)" to="(300,850)"/>
+    <wire from="(300,850)" to="(300,910)"/>
+    <wire from="(300,910)" to="(330,910)"/>
+    <wire from="(260,940)" to="(330,940)"/>
+    <wire from="(260,1030)" to="(300,1030)"/>
+    <wire from="(300,1030)" to="(300,970)"/>
+    <wire from="(300,970)" to="(330,970)"/>
+    <wire from="(400,940)" to="(440,940)"/>
+    <comp lib="3" loc="(440,940)" name="LED">
+      <a name="color" val="#d4b000"/>
+    </comp>
+    <comp lib="2" loc="(470,947)" name="Text">
+      <a name="text" val="Fonte ignorada"/>
+      <a name="font" val="SansSerif bold 20"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#b08f00"/>
+    </comp>
+    <comp lib="2" loc="(470,968)" name="Text">
+      <a name="text" val="mais de uma ligada: a de menor prioridade fica de fora"/>
+      <a name="font" val="SansSerif plain 14"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#000000"/>
+    </comp>
   </circuit>
 </project>
